@@ -45,7 +45,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.JSInterop" Version="11.0.0" />
+        <PackageReference Include="Microsoft.JSInterop" Version="11.0.1" />
         <PackageReference Include="Soenneker.Atomics.ValueBools" Version="11.0.59" />
         <PackageReference Include="Soenneker.Extensions.CancellationTokens" Version="11.0.41" />
         <PackageReference Include="Soenneker.Utils.CancellationScopes" Version="11.0.86" />
