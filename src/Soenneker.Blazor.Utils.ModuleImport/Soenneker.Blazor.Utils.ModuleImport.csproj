@@ -48,6 +48,6 @@
         <PackageReference Include="Microsoft.JSInterop" Version="11.0.1" />
         <PackageReference Include="Soenneker.Atomics.ValueBools" Version="11.0.60" />
         <PackageReference Include="Soenneker.Extensions.CancellationTokens" Version="11.0.43" />
-        <PackageReference Include="Soenneker.Utils.CancellationScopes" Version="11.0.88" />
+        <PackageReference Include="Soenneker.Utils.CancellationScopes" Version="11.0.90" />
     </ItemGroup>
 </Project>
