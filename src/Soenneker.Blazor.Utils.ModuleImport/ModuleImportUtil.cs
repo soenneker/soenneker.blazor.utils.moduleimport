@@ -38,17 +38,21 @@ public sealed class ModuleImportUtil : IModuleImportUtil
             throw new ArgumentException("Content module paths must be relative URLs that use forward slashes.",
                 nameof(path));
 
-        ReadOnlySpan<char> pathOnly = path.AsSpan();
-        int suffixStart = pathOnly.IndexOfAny('?', '#');
-        if (suffixStart >= 0)
-            pathOnly = pathOnly[..suffixStart];
-
-        if (pathOnly.Contains("..", StringComparison.Ordinal))
+        int dots = path.IndexOf("..", StringComparison.Ordinal);
+        if (dots >= 0)
         {
-            foreach (Range segment in pathOnly.Split('/'))
+            ReadOnlySpan<char> pathOnly = path.AsSpan();
+            int suffixStart = pathOnly.IndexOfAny('?', '#');
+            if (suffixStart >= 0)
+                pathOnly = pathOnly[..suffixStart];
+
+            if (dots < pathOnly.Length)
             {
-                if (pathOnly[segment] is "..")
-                    throw new ArgumentException("Relative parent path segments are not supported.", nameof(path));
+                foreach (Range segment in pathOnly.Split('/'))
+                {
+                    if (pathOnly[segment] is "..")
+                        throw new ArgumentException("Relative parent path segments are not supported.", nameof(path));
+                }
             }
         }
 
