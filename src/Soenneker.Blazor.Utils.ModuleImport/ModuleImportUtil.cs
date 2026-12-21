@@ -43,10 +43,13 @@ public sealed class ModuleImportUtil : IModuleImportUtil
         if (suffixStart >= 0)
             pathOnly = pathOnly[..suffixStart];
 
-        foreach (Range segment in pathOnly.Split('/'))
+        if (pathOnly.Contains("..", StringComparison.Ordinal))
         {
-            if (pathOnly[segment] is "..")
-                throw new ArgumentException("Relative parent path segments are not supported.", nameof(path));
+            foreach (Range segment in pathOnly.Split('/'))
+            {
+                if (pathOnly[segment] is "..")
+                    throw new ArgumentException("Relative parent path segments are not supported.", nameof(path));
+            }
         }
 
         if (path.StartsWith("./", StringComparison.Ordinal))

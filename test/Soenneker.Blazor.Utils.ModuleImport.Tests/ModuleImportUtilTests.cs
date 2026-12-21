@@ -41,4 +41,13 @@ public sealed class ModuleImportUtilTests : HostedUnitTest
         module.Should().NotBeNull();
         jsRuntime.ImportCount.Should().Be(2);
     }
+
+    [Test]
+    public async Task Only_path_segments_are_checked_for_parent_traversal(CancellationToken cancellationToken)
+    {
+        await using var modules = new ModuleImportUtil(new TestJsRuntime());
+        Func<Task> invalid = async () => await modules.GetContentModuleReference("./js/../bad.js", cancellationToken: cancellationToken);
+        await invalid.Should().ThrowAsync<ArgumentException>();
+        await modules.GetContentModuleReference("./js/app..js?url=../ok", cancellationToken: cancellationToken);
+    }
 }
